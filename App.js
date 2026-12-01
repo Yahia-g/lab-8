@@ -1,6 +1,8 @@
 const express = require('express')
 const app = express()
 const http = require('http')
+app.use(express.json())
+
 const books = [
     {id: 1, title: "ONE"},
     {id: 2, title: "TWO"},
@@ -27,21 +29,20 @@ app.post('/books', (req,res) => {
         res.status(404).end()
     }
 
-    const newid = books[books.length()-1].id + 1
+    const newid = books[books.length-1].id + 1
     const newbook = {id:newid, title: req.body.title}
     books.push(newbook)
-    res.status(200).end(books)
+    res.status(200).json(books)
 
 })
 app.delete('/books/:id', (req,res) => {
-    if(!books.find(book => book.id == req.params.id)){
+    let i = books.findIndex(book => book.id == req.params.id)
+    if(i == -1){
         res.status(404).end()
     }
 
-    bookid = books.find(book => book.id == req.params.id).id
-
-    books.splice(bookid-1,1)
-    res.status(200).end(books)
+    books.splice(i,1)
+    res.status(200).json(books)
 
 })
 
